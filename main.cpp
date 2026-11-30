@@ -31,12 +31,14 @@ class Field {
 			F[1] = 0;
 			F[2] = 0;
 		}
+
 		Field(double x, double y) {
 			F = (double*) malloc(sizeof(double)*3);
 			F[0] = x;
 			F[1] = y;
 			F[2] = 0;
 		}
+
 		Field(double x, double y, double z) {
 			F = (double*) malloc(sizeof(double)*3);
 			F[0] = x;
@@ -85,15 +87,23 @@ class Field {
 class Electric_Field : public Field {
 
 	private:
-		double r;
+		double elecCalc;
 	public:
 		//Default constructor
 		Electric_Field() : Field() {
-			r = 0;
+			elecCalc = 0;
 		}
-		//Default destructor
-		~Electric_Field() {
-			free(E);
+		//Overload constructors
+		Electric_Field(double x) : Field(double x) {
+			elecCalc = 0;
+		}
+
+		Electric_Field(double x, double y) : Field(double x, double y) {
+			elecCalc = 0;
+		}
+
+		Electric_Field(double x, double y, double z) : Field(double x, double y, double z) {
+			elecCalc = 0;
 		}
 
 		double innerProduct() {
@@ -105,11 +115,23 @@ class Electric_Field : public Field {
 class Magnetic_Field : public Field {
 	
 	private:
-		double var;
+		double magCalc;
 	public:
 		//Default constructor
 		Magnetic_Field() : Field() {
-			var = 0;
+			magCalc = 0;
+		}
+		//Overload constructors
+		Magnetic_Field(double x) : Field(double x) {
+			magCalc = 0;
+		}
+
+		Magnetic_Field(double x, double y) : Field(double x, double y) {
+			magCalc = 0;
+		}
+
+		Magnetic_Field(double x, double y, double z) : Field(double x, double y, double z) {
+			magCalc = 0;
 		}
 		//Unit vector funcs
 		double unitX() {
