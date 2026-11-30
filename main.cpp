@@ -116,20 +116,31 @@ class Electric_Field : public Field {
 			elecCalc = 0;
 		}
 
-		//Initializing base class to retrieve new values
+		//Copy constructor
 		Electric_Field(Electric_Field &other) : Field(other.getX(), other.getY(), other.getZ()) {
 		}
 
-		//Overload operator with +
+		//Overload constructor with +
 		Electric_Field operator+(Electric_Field &other) {
 			double x = this->getX() + other.getX();
 			double y = this->getY() + other.getY();
 			double z = this->getZ() + other.getZ();
 			return Electric_Field (x, y, z);
 		}
+		//Overload operator with <<
+		friend ostream& operator<<(ostream &os, Electric_Field &other){
+            os << other.getX() << ' ' << other.getY() << ' ' << other.getZ() << endl;
+            return os;
+        }
 
 		double innerProduct() {
 			return ((getX()*getX())+(getY()*getY())+(getZ()*getZ()));
+		}
+
+		double calcEField(double Q, double r) {
+			double const k = 8.854e-12;
+			elecCalc = (Q/4 * M_PI * (r*r) * k);
+			return elecCalc;
 		}
 
 };
@@ -155,16 +166,21 @@ class Magnetic_Field : public Field {
 		Magnetic_Field(double x, double y, double z) : Field(x, y, z) {
 			magCalc = 0;
 		}
-		//Initializing base class to retrieve new values
+		//Copy constructor
 		Magnetic_Field(Magnetic_Field &other) : Field(other.getX(), other.getY(), other.getZ()) {
 		}
-		//Overload operator with +
+		//Overload constructor with +
 		Magnetic_Field operator+(Magnetic_Field &other) {
 			double x = this->getX() + other.getX();
 			double y = this->getY() + other.getY();
 			double z = this->getZ() + other.getZ();
 			return Magnetic_Field (x, y, z);
 		}
+		//Overload operator with <<
+		friend ostream& operator<<(ostream &os, Magnetic_Field &other){
+            os << other.getX() << ' ' << other.getY() << ' ' << other.getZ() << endl;
+            return os;
+        } 
 		//Unit vector funcs
 		double unitX() {
 			//x divided by magnitude
@@ -177,6 +193,12 @@ class Magnetic_Field : public Field {
 		double unitZ() {
 			//z divided by magnitude
 			return (getZ()/calcMagnitude());
+		}
+
+		double calcMField(double I, double r) {
+			double const mu_0 = (4e-10 * M_PI);
+			magCalc = (I/(2 * M_PI * (r*r) * mu_0));
+			return magCalc;
 		}
 
 };
@@ -219,7 +241,7 @@ int main() {
 	cout << "Preset electric field inner product:" << endl;
 	cout << E_components.innerProduct() << endl;
 
-	//Makes and prints an electric field made using the overload operator
+	//Makes and prints an electric field made using the overload constructor
 	Electric_Field E_added = E_default + E_components;
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Overload operator electric field:" << endl;
@@ -253,7 +275,7 @@ int main() {
 		<< "y unit vector: " << M_components.unitY() << endl
 		<< "z unit vector: " << M_components.unitZ() << endl;
 
-	//Makes and prints an electric field made using the overload operator
+	//Makes and prints an electric field made using the overload constructor
 	Magnetic_Field M_added = M_default + M_components;
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Overload operator magnetic field:" << endl;
