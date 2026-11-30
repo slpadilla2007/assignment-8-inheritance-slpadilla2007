@@ -106,6 +106,18 @@ class Electric_Field : public Field {
 			elecCalc = 0;
 		}
 
+		//Initializing base class to retrieve new values
+		Electric_Field(Electric_Field &other) : Field(other.getX(), other.getY(), other.getZ()) {
+		}
+
+		//Overload operator with +
+		Electric_Field operator+(Electric_Field &other) {
+			double x = this->getX() + other.getX();
+			double y = this->getY() + other.getY();
+			double z = this->getZ() + other.getZ();
+			return Electric_Field (x, y, z);
+		}
+
 		double innerProduct() {
 			return ((getX()*getX())+(getY()*getY())+(getZ()*getZ()));
 		}
@@ -132,6 +144,16 @@ class Magnetic_Field : public Field {
 
 		Magnetic_Field(double x, double y, double z) : Field(x, y, z) {
 			magCalc = 0;
+		}
+		//Initializing base class to retrieve new values
+		Magnetic_Field(Magnetic_Field &other) : Field(other.getX(), other.getY(), other.getZ()) {
+		}
+		//Overload operator with +
+		Magnetic_Field operator+(Magnetic_Field &other) {
+			double x = this->getX() + other.getX();
+			double y = this->getY() + other.getY();
+			double z = this->getZ() + other.getZ();
+			return Magnetic_Field (x, y, z);
 		}
 		//Unit vector funcs
 		double unitX() {
@@ -192,6 +214,14 @@ int main() {
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Preset electric field inner product:" << endl;
 	cout << E_components.innerProduct() << endl;
+
+	//Makes and prints an electric field made using the overload operator
+	Electric_Field E_added = E_default + E_components;
+	cout << "~~~~~~~~~~" << endl;
+	cout << "Overload operator electric field:" << endl;
+	cout << "x: " << E_added.getX() << endl
+		<< "y: " << E_added.getY() << endl
+		<< "z: " << E_added.getZ() << endl;
 	
 	//Prints default magnetic field
 	cout << "~~~~~~~~~~" << endl;
@@ -227,6 +257,14 @@ int main() {
 		<< "y unit vector: " << M_components.unitY() << endl
 		<< "z unit vector: " << M_components.unitZ() << endl;
 
+	//Makes and prints an electric field made using the overload operator
+	Magnetic_Field M_added = M_default + M_components;
+	cout << "~~~~~~~~~~" << endl;
+	cout << "Overload operator magnetic field:" << endl;
+	cout << "x: " << M_added.getX() << endl
+		<< "y: " << M_added.getY() << endl
+		<< "z: " << M_added.getZ() << endl;
+	
 	//Code done waaaw yay yippee wahoo
 	return 0;
 
