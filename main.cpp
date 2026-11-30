@@ -46,7 +46,7 @@ class Field {
 			F[2] = z;
 		}
 		//Default destructor
-		~Electric_Field() {
+		~Field() {
 			free(F);
 		}
 		//All setter funcs
@@ -94,20 +94,20 @@ class Electric_Field : public Field {
 			elecCalc = 0;
 		}
 		//Overload constructors
-		Electric_Field(double x) : Field(double x) {
+		Electric_Field(double x) : Field(x) {
 			elecCalc = 0;
 		}
 
-		Electric_Field(double x, double y) : Field(double x, double y) {
+		Electric_Field(double x, double y) : Field(x, y) {
 			elecCalc = 0;
 		}
 
-		Electric_Field(double x, double y, double z) : Field(double x, double y, double z) {
+		Electric_Field(double x, double y, double z) : Field(x, y, z) {
 			elecCalc = 0;
 		}
 
 		double innerProduct() {
-			return ((E[0]*E[0])+(E[1]*E[1])+(E[2]*E[2]));
+			return ((getX()*getX())+(getY()*getY())+(getZ()*getZ()));
 		}
 
 };
@@ -122,29 +122,29 @@ class Magnetic_Field : public Field {
 			magCalc = 0;
 		}
 		//Overload constructors
-		Magnetic_Field(double x) : Field(double x) {
+		Magnetic_Field(double x) : Field(x) {
 			magCalc = 0;
 		}
 
-		Magnetic_Field(double x, double y) : Field(double x, double y) {
+		Magnetic_Field(double x, double y) : Field(x, y) {
 			magCalc = 0;
 		}
 
-		Magnetic_Field(double x, double y, double z) : Field(double x, double y, double z) {
+		Magnetic_Field(double x, double y, double z) : Field(x, y, z) {
 			magCalc = 0;
 		}
 		//Unit vector funcs
 		double unitX() {
 			//x divided by magnitude
-			return (M[0]/calcMagnitude());
+			return (getX()/calcMagnitude());
 		}
 		double unitY() {
 			//y divided by magnitude
-			return (M[1]/calcMagnitude());
+			return (getY()/calcMagnitude());
 		}
 		double unitZ() {
 			//z divided by magnitude
-			return (M[2]/calcMagnitude());
+			return (getZ()/calcMagnitude());
 		}
 
 };
