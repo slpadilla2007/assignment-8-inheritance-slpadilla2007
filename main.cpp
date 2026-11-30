@@ -82,6 +82,16 @@ class Field {
 			return magnitude;
 		}
 
+		void printMagnitude() {
+			cout << "magnitude: " << calcMagnitude() << endl;
+		}
+
+		void printComponents() {
+			cout << "x: " << F[0] << endl
+				<< "y: " << F[1] << endl
+				<< "z: " << F[2] << endl;
+		}
+
 };
 
 class Electric_Field : public Field {
@@ -184,9 +194,7 @@ int main() {
 	//Prints default electric field
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Default electric field:" << endl;
-	cout << "x: " << E_default.getX() << endl
-		<< "y: " << E_default.getY() << endl
-		<< "z: " << E_default.getZ() << endl;
+	E_default.printComponents();
 	
 	//Sets default electric field to new values, then prints again
 	E_default.setX(randNum());
@@ -194,21 +202,17 @@ int main() {
 	E_default.setZ(randNum());
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Default electric field post-set:" << endl;
-	cout << "x: " << E_default.getX() << endl
-		<< "y: " << E_default.getY() << endl
-		<< "z: " << E_default.getZ() << endl;
+	E_default.printComponents();
 	
 	//Prints preset electic field
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Preset electric field:" << endl;
-	cout << "x: " << E_components.getX() << endl
-		<< "y: " << E_components.getY() << endl
-		<< "z: " << E_components.getZ() << endl;
+	E_components.printComponents();
 	
 	//Prints preset electric field magnitude
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Preset electric field magnitude:" << endl;
-	cout << E_components.calcMagnitude() << endl;
+	E_components.printMagnitude();
 	
 	//Prints preset electric field inner product
 	cout << "~~~~~~~~~~" << endl;
@@ -219,36 +223,28 @@ int main() {
 	Electric_Field E_added = E_default + E_components;
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Overload operator electric field:" << endl;
-	cout << "x: " << E_added.getX() << endl
-		<< "y: " << E_added.getY() << endl
-		<< "z: " << E_added.getZ() << endl;
+	E_added.printComponents();
 	
 	//Prints default magnetic field
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Default magnetic field:" << endl;
-	cout << "x: " << M_default.getX() << endl
-		<< "y: " << M_default.getY() << endl
-		<< "z: " << M_default.getZ() << endl;
+	M_default.printComponents();
 	
 	//Sets default magnetic field to new values, then prints again
 	M_default.setXYZ(randNum(), randNum(), randNum());
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Default magnetic field post-set:" << endl;
-	cout << "x: " << M_default.getX() << endl
-		<< "y: " << M_default.getY() << endl
-		<< "z: " << M_default.getZ() << endl;
+	M_default.printComponents();
 	
 	//Prints preset magnetic field
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Preset magnetic field:" << endl;
-	cout << "x: " << M_components.getX() << endl
-		<< "y: " << M_components.getY() << endl
-		<< "z: " << M_components.getZ() << endl;
+	M_components.printComponents();
 	
 	//Prints preset magnetic field magnitude
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Preset magnetic field magnitude:" << endl;
-	cout << M_components.calcMagnitude() << endl;
+	M_components.printMagnitude();
 
 	//Prints preset magnetic field's unit vectors
 	cout << "~~~~~~~~~~" << endl;
@@ -261,9 +257,7 @@ int main() {
 	Magnetic_Field M_added = M_default + M_components;
 	cout << "~~~~~~~~~~" << endl;
 	cout << "Overload operator magnetic field:" << endl;
-	cout << "x: " << M_added.getX() << endl
-		<< "y: " << M_added.getY() << endl
-		<< "z: " << M_added.getZ() << endl;
+	M_added.printComponents();
 	
 	//Code done waaaw yay yippee wahoo
 	return 0;
