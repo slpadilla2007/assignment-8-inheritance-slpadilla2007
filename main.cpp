@@ -129,7 +129,7 @@ class Electric_Field : public Field {
 		}
 		//Overload operator with <<
 		friend ostream& operator<<(ostream &os, Electric_Field &other){
-            os << other.getX() << ' ' << other.getY() << ' ' << other.getZ() << endl;
+            os << other.getX() << ', ' << other.getY() << ', ' << other.getZ() << endl;
             return os;
         }
 
@@ -178,7 +178,7 @@ class Magnetic_Field : public Field {
 		}
 		//Overload operator with <<
 		friend ostream& operator<<(ostream &os, Magnetic_Field &other){
-            os << other.getX() << ' ' << other.getY() << ' ' << other.getZ() << endl;
+            os << other.getX() << ', ' << other.getY() << ', ' << other.getZ() << endl;
             return os;
         } 
 		//Unit vector funcs
@@ -241,11 +241,20 @@ int main() {
 	cout << "Preset electric field inner product:" << endl;
 	cout << E_components.innerProduct() << endl;
 
+	//Prints example calculated electric field
+	cout << "~~~~~~~~~~" << endl;
+	cout << "Electric field calculation:" << endl;
+	cout << E_components.calcEField(12, 2) << endl;
+	
 	//Makes and prints an electric field made using the overload constructor
 	Electric_Field E_added = E_default + E_components;
 	cout << "~~~~~~~~~~" << endl;
-	cout << "Overload operator electric field:" << endl;
+	cout << "Overload operator with + electric field:" << endl;
 	E_added.printComponents();
+	
+	cout << "~~~~~~~~~~" << endl;
+	cout << "Overload operator with << electric field:" << endl;
+	cout << E_added << endl;
 	
 	//Prints default magnetic field
 	cout << "~~~~~~~~~~" << endl;
@@ -274,6 +283,11 @@ int main() {
 	cout << "x unit vector: " << M_components.unitX() << endl
 		<< "y unit vector: " << M_components.unitY() << endl
 		<< "z unit vector: " << M_components.unitZ() << endl;
+
+	//Prints example calculated magnetic field
+	cout << "~~~~~~~~~~" << endl;
+	cout << "Magnetic field calculation:" << endl;
+	cout << M_components.calcMField(10, 3) << endl;
 
 	//Makes and prints an electric field made using the overload constructor
 	Magnetic_Field M_added = M_default + M_components;
